@@ -1,0 +1,256 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ info.ism }} — Mazali ovqatlarni tezkor yetkazib berish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+
+  <!-- Navbar -->
+
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">🍔</span>
+            <span>{{ info.ism }}</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#menu">Menyu</a>
+            <a href="#features">Afzalliklarimiz</a>
+            <a href="#reviews">Sharhlar</a>
+            <a href="#contact">Aloqa</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="cart-btn" id="cartBtn">
+                🛒 Savatcha
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+
+            <a href="{% url 'user_login' %}" class="login-btn">
+                Kirish
+            </a>
+
+            <a href="{% url 'register' %}" class="register-btn">
+                Ro'yxatdan o'tish
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menyu">
+                ☰
+            </button>
+
+        </div>
+    </div>
+</header>
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">🔥 Issiq va mazali taomlar</span>
+        <h1>Sevimli ovqatingizni <span>30 daqiqada</span> eshigingizgacha keltiramiz</h1>
+        <p>
+          Milliy taomlar, fast-fud, shirinliklar va tetiklashtiruvchi ichimliklar. 
+          Hozir buyurtma bering va tezkor yetkazib berishdan foydalaning!
+        </p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary btn-lg">Menyuni ko‘rish</a>
+          <a href="#contact" class="btn btn-outline btn-lg">Bog‘lanish</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-card-floating">
+          <span>⚡ O‘rtacha yetkazish vaqti</span>
+          <strong>25–30 daqiqa</strong>
+        </div>
+        <div class="hero-banner-emoji">🍱🍕🍔</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Mazali takliflar</span>
+        <h2>Bizning ommabop menyu</h2>
+        <p>O'zingiz yoqtirgan bo'limni tanlang va savatchaga qo'shing.</p>
+      </div>
+
+      <!-- Kategoriyalar -->
+      <div class="category-tabs">
+        <button class="cat-btn active" data-category="all">Barchasi</button>
+        {% for category in categories %}
+        <button class="cat-btn" data-category="{{ category.category_name }}">{{ category.category_name }}</button>
+        {% endfor %}
+      </div>
+
+      <!-- Mahsulotlar ro'yxati -->
+      <div class="food-grid" id="foodGrid">
+        {% for food in foods %}
+        <div class="food-card" data-category="{{ food.category }}" data-name="{{ food.name }}" data-price="{{ food.price }}">
+          <div class="food-img-box">
+            {% if food.img %}
+              <img src="{{ food.img.url }}" alt="{{ food.name }}">
+            {% else %}
+              <span class="food-emoji">🍔</span>
+            {% endif %}
+          </div>
+          <div class="food-body">
+            <h3>{{ food.name }}</h3>
+            <div class="food-footer">
+              <span class="food-price">{{ food.price }} so'm</span>
+              <button class="btn btn-primary add-to-cart-btn" data-name="{{ food.name }}" data-price="{{ food.price }}">Qo'shish</button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section bg-light" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Afzalliklar</span>
+        <h2>Nima uchun bizni tanlashadi?</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="f-icon">🚀</div>
+          <h3>Tezkor yetkazish</h3>
+          <p>Shahar bo'ylab eng qisqa vaqt ichida issiqligini yo'qotmagan holda keltiramiz.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🥗</div>
+          <h3>Sifatli mahsulotlar</h3>
+          <p>Faqatgina yangi, saralangan va halol masalliqlardan tayyorlaymiz.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">💰</div>
+          <h3>Qulay narxlar</h3>
+          <p>Har kuni turli chegirmalar, aksiyalar va bonusli ballar mavjud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="section reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Fikr va Sharhlar</span>
+        <h2>Mijozlarimiz nima deydi?</h2>
+        <p>O'z taassurotingizni qoldiring, u darhol quyida ko'rinadi.</p>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid">
+        <div class="review-card">
+          <div class="review-header">
+            <strong>Azizbek T.</strong>
+            <span class="review-rating">⭐ 5.0</span>
+          </div>
+          <p>"Ovqatlar juda issiq va vaqtida keldi. Katta rahmat!"</p>
+        </div>
+      </div>
+
+      <div class="review-form-box">
+        <h3>Sharh qoldirish</h3>
+        {% csrf_token %}
+        <form id="reviewForm">
+          <div class="form-row">
+  <input type="text" id="reviewerName" name="name" placeholder="Ismingiz" required />
+  
+  <!-- Play Market uslubidagi yulduzchalar -->
+  <div class="star-rating-wrapper">
+    <div class="star-rating" id="starRating">
+      <span class="star active" data-value="1">★</span>
+      <span class="star active" data-value="2">★</span>
+      <span class="star active" data-value="3">★</span>
+      <span class="star active" data-value="4">★</span>
+      <span class="star active" data-value="5">★</span>
+    </div>
+    <input type="hidden" id="reviewRating" value="5" />
+  </div>
+  <input type="hidden" id="reviewRating" value="0" />
+    </div>
+          <textarea id="reviewText" name="matn" placeholder="Fikr va mulohazangizni yozing..." rows="3" required></textarea>
+          <button type="submit" class="btn btn-primary">Sharhni yuborish</button>
+        </form>
+      {% if request.GET.yuborildi %}
+      </div>
+    {% endif %}
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <a href="#" class="logo footer-logo">
+          <span class="logo-icon">🍔</span>
+          <span>{{ info.ism }}</span>
+        </a>
+        <p>Har bir luqmada mazza va quvonch!</p>
+      </div>
+      <div>
+        <h4>Ishonch telefoni</h4>
+        <p class="footer-phone">{{ info.raqam }}</p>
+        <p>{{ info.manzil }}</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 {{ info.ism }}. Barcha huquqlar himoyalangan.</span>
+    </div>
+  </footer>
+
+  <!-- Cart Modal (Buyurtma qabul qiladigan joyi) -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <button class="modal-close" id="closeCart">✕</button>
+      <h3>Sizning savatchangiz</h3>
+      
+      <!-- Savatchadagi mahsulotlar ro'yxati -->
+      <div class="cart-items" id="cartItemsList">
+        <p class="empty-cart">Savatchangiz bo'sh</p>
+      </div>
+      
+      <div class="cart-total">
+        <span>Jami:</span>
+        <strong id="cartTotalPrice">0 so'm</strong>
+      </div>
+
+      <form id="orderForm" method="POST" class="order-form">
+  {% csrf_token %}
+  
+  <!-- Mijoz ma'lumotlari -->
+  <input type="text" id="customerName" name="name" placeholder="Ismingiz" required />
+  <input type="tel" id="customerPhone" name="number" placeholder="+998 90 123 45 67" required />
+  <input type="text" id="customerAddress" name="address" placeholder="Yetkazib berish manzili" required />
+
+  <!-- Yashirin inputlar (Savatchadagi ma'lumotlar avtomatik shu yerga yoziladi) -->
+  <input type="hidden" id="orderItemsInput" name="order" />
+  <input type="hidden" id="orderTotalPriceInput" name="price" />
+
+  <button type="submit" class="btn btn-primary full-width">Buyurtmani rasmiylashtirish</button>
+</form>
+      {% if request.GET.yuborildi %}
+    </div>
+    {% endif %}
+  </div>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

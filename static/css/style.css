@@ -1,0 +1,213 @@
+:root {
+  --primary: #f97316;
+  --primary-dark: #c2410c;
+  --primary-soft: #ffedd5;
+  --dark: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-light: #f8fafc;
+  --white: #ffffff;
+  --radius: 16px;
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar */
+.navbar { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dark); font-size: 1.4rem; font-weight: 800; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+.nav-links a:hover { color: var(--primary); }
+.cart-btn { background: var(--primary-soft); color: var(--primary-dark); border: none; padding: 9px 18px; border-radius: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.cart-count { background: var(--primary); color: var(--white); padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; }
+.menu-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 1.2rem; cursor: pointer; }
+
+/* Hero */
+.hero { padding: 70px 0 90px; background: linear-gradient(135deg, #fff7ed 0%, #ffffff 65%); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+.badge { display: inline-block; padding: 6px 14px; background: var(--primary-soft); color: var(--primary-dark); border-radius: 999px; font-weight: 600; font-size: 0.85rem; margin-bottom: 18px; }
+.hero h1 { font-size: 3rem; line-height: 1.15; color: var(--dark); margin-bottom: 18px; }
+.hero h1 span { color: var(--primary); }
+.hero p { font-size: 1.1rem; color: var(--muted); margin-bottom: 28px; }
+.hero-buttons { display: flex; gap: 14px; }
+.hero-image { position: relative; background: var(--primary-soft); border-radius: 28px; height: 320px; display: grid; place-items: center; }
+.hero-banner-emoji { font-size: 4.5rem; }
+.hero-card-floating { position: absolute; bottom: 24px; left: 24px; background: var(--white); padding: 14px 20px; border-radius: 14px; box-shadow: var(--shadow); font-size: 0.88rem; }
+.hero-card-floating strong { display: block; color: var(--primary); font-size: 1.15rem; }
+
+/* Sections */
+.section { padding: 80px 0; }
+.bg-light { background: var(--bg-light); }
+.section-head { text-align: center; max-width: 620px; margin: 0 auto 48px; }
+.section-tag { color: var(--primary); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.section-head h2 { font-size: 2.2rem; color: var(--dark); margin: 8px 0 12px; }
+
+/* Category Tabs */
+.category-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+.cat-btn { padding: 10px 22px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.cat-btn.active { background: var(--dark); color: var(--white); border-color: var(--dark); }
+
+/* Food Grid */
+.food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.food-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03); transition: transform 0.25s; }
+.food-card.hidden { display: none !important; }
+.food-card:hover { transform: translateY(-6px); }
+.food-img-box {
+  width: 100%;
+  height: 190px; /* Maydon balandligini o'rtacha qilib belgilaymiz */
+  background: #ffffff; /* Oq fon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Padding olib tashlandi, shunda rasm boricha katta ko'rinadi */
+}
+
+.food-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Kesib yubormaydi va proporsiyani saqlaydi */
+  object-position: center;
+  display: block;
+}
+
+.food-emoji { font-size: 3.5rem; }
+.food-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+.food-body h3 { font-size: 1.15rem; color: var(--dark); margin-bottom: 18px; }
+.food-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.food-price { font-weight: 700; color: var(--dark); font-size: 1.15rem; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 22px; border-radius: 12px; font-weight: 600; cursor: pointer; border: 1px solid transparent; text-decoration: none; transition: all 0.2s; }
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: var(--white); border-color: var(--border); color: var(--dark); }
+.btn-lg { padding: 14px 28px; font-size: 1rem; }
+.full-width { width: 100%; margin-top: 10px; }
+
+/* Features & Reviews */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.feature-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 24px; }
+.f-icon { font-size: 2.2rem; margin-bottom: 16px; }
+.feature-card h3 { font-size: 1.15rem; color: var(--dark); margin-bottom: 8px; }
+.feature-card p { font-size: 0.92rem; color: var(--muted); }
+
+.reviews-section { background: var(--bg-light); }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 48px; }
+.review-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--dark); }
+.review-rating { color: #eab308; font-weight: 600; }
+.review-form-box { max-width: 640px; margin: 0 auto; background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 36px; }
+.review-form-box .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.review-form-box input, .review-form-box select, .review-form-box textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; outline: none; }
+.review-form-box textarea { margin-bottom: 16px; resize: vertical; }
+
+/* Footer */
+.footer { background: var(--dark); color: #cbd5e1; padding: 60px 0 24px; }
+.footer-grid { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 36px; border-bottom: 1px solid #1e293b; }
+.footer-phone { color: var(--white); font-weight: 700; font-size: 1.2rem; margin-bottom: 6px; }
+.footer-bottom { padding-top: 24px; text-align: center; font-size: 0.88rem; color: #64748b; }
+
+/* Modal & Cart */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; place-items: center; z-index: 1000; padding: 20px; }
+.modal-backdrop.open { display: grid; }
+.modal { background: var(--white); border-radius: 24px; padding: 32px; max-width: 440px; width: 100%; position: relative; max-height: 90vh; display: flex; flex-direction: column; }
+.modal-close { position: absolute; top: 20px; right: 20px; background: var(--bg-light); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; font-size: 1rem; }
+.cart-items { max-height: 200px; overflow-y: auto; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+.empty-cart { text-align: center; color: var(--muted); padding: 16px 0; }
+.cart-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; }
+.order-form { display: flex; flex-direction: column; gap: 12px; }
+.order-form input { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; outline: none; }
+
+@media (max-width: 900px) {
+  .hero-grid, .food-grid, .features-grid, .footer-grid, .review-form-box .form-row { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+/* Play Market uslubidagi yulduzchalar */
+.star-rating-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 6px 16px;
+}
+
+.star-rating {
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.star-rating .star {
+  font-size: 1.85rem;
+  color: #cbd5e1; /* Tanlanmagan kulrang holati */
+  transition: color 0.15s ease, transform 0.15s ease;
+  user-select: none;
+  line-height: 1;
+}
+
+.star-rating .star:hover {
+  transform: scale(1.18); /* Sichqoncha borganda biroz kattalashadi */
+}
+
+.star-rating .star.active,
+.star-rating .star.hovered {
+  color: #eab308; /* Tanlangandagi sariq-oltin rangi */
+}
+
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-btn,
+.register-btn {
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.login-btn {
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.login-btn:hover {
+    background: #f5f5f5;
+}
+
+.register-btn {
+    background: #e85d04;
+    color: white;
+    border: 1px solid #e85d04;
+}
+
+.register-btn:hover {
+    background: #c94e00;
+}
+
+@media (max-width: 768px) {
+    .nav-actions {
+        gap: 6px;
+    }
+
+    .register-btn,
+    .login-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
